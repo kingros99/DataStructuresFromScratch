@@ -30,7 +30,7 @@ namespace DataStructures
         {
             get
             {
-                return FindByIndex(index).value;
+                return FindByIndex(index).Value;
             }
             set
             {
@@ -129,11 +129,11 @@ namespace DataStructures
             {
                 if (node.next != null)
                 {
-                    Console.Write($"{node.value},");
+                    Console.Write($"{node.Value},");
                 }
                 else
                 {
-                    Console.Write($"{node.value}");
+                    Console.Write($"{node.Value}");
                 }
 
                 node = node.next;
