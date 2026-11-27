@@ -1,7 +1,7 @@
 ﻿
 namespace DataStructures
 {
-    public class EyadLinkedList<T>
+    public class LinkedList<T>
     {
         private Node<T> head;
         private Node<T> tail;
@@ -38,7 +38,7 @@ namespace DataStructures
             }
         }
 
-        public EyadLinkedList()
+        public LinkedList()
         {
             _Length = 0;
             head = null;

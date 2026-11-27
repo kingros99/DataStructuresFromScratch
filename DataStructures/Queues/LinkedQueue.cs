@@ -4,7 +4,7 @@ namespace DataStructures.Queues
 {
     public class LinkedQueue<T>
     {
-        private EyadLinkedList<T> queue;
+        private LinkedList<T> queue;
 
         public bool IsEmpty => queue.IsEmpty;
 
@@ -20,7 +20,7 @@ namespace DataStructures.Queues
 
         public LinkedQueue()
         {
-            queue = new EyadLinkedList<T>();
+            queue = new LinkedList<T>();
         }
 
         public void Enqueue(T Value)

@@ -2,7 +2,7 @@
 
 namespace DataStructures
 {
-    public class EyadStackArray<T>
+    public class StackArray<T>
     {
 
         public int Capacity { private set; get; }
@@ -12,7 +12,7 @@ namespace DataStructures
         private T[] Stack;
 
 
-        public EyadStackArray(int Capacity = 4)
+        public StackArray(int Capacity = 4)
         {
             if (Capacity <= 0)
             {

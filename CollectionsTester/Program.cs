@@ -107,7 +107,7 @@ namespace CollectionsTester
         #region Linked List
         static void CheckContents(
          string name,
-         EyadLinkedList<int> list,
+         DataStructures.LinkedList<int> list,
          params int[] expected)
         {
             bool correct = list.Length == expected.Length;

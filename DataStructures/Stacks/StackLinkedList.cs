@@ -1,15 +1,15 @@
 ﻿
 namespace DataStructures
 {
-    public class EyadStackLinkedList<T>
+    public class StackLinkedList<T>
     {
         public int Capacity { private set; get; }
 
         private bool hasSize;
 
-        private EyadLinkedList<T> Stack;
+        private LinkedList<T> Stack;
 
-        public EyadStackLinkedList(int Capacity = -1)
+        public StackLinkedList(int Capacity = -1)
         {
             if (Capacity <= 0 && Capacity != -1)
             {
@@ -23,7 +23,7 @@ namespace DataStructures
             this.Capacity = Capacity;
             hasSize = Capacity != -1;
 
-            Stack = new EyadLinkedList<T>();
+            Stack = new LinkedList<T>();
         }
 
         public T Peek()
