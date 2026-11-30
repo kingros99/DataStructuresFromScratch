@@ -53,14 +53,39 @@ namespace DataStructures.Binary_Search_Tree
 
         public bool Delete(Tkey value)
         {
-           
-
             return DeleteRec(ref _root, value);
+        }
+
+        public void Print(Node<T>? root)
+        {
+            if (root == null)
+                return;
+            Print(root.Left);
+            Console.WriteLine(root.Value);
+            Print(root.Right);
+        }
+
+        public void PrintBfs()
+        {
+            if (_root == null)
+                return;
+            Queue<Node<T>> queue = new Queue<Node<T>>();
+            queue.Enqueue(_root);
+            while (queue.Count > 0)
+            {
+                Node<T> current = queue.Dequeue();
+                Console.WriteLine(current.Value);
+                if (current.Left != null)
+                    queue.Enqueue(current.Left);
+                if (current.Right != null)
+                    queue.Enqueue(current.Right);
+            }
         }
 
         #endregion
 
         #region Private Methods
+
 
         private Node<T> InsertRecursive(Node<T> node, T value)
         {

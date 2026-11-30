@@ -65,6 +65,7 @@ namespace DataStructures
             }
         }
 
+
         public void DeleteFromEnd()
         {
             if (IsEmpty)
