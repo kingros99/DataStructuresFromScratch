@@ -1,10 +1,10 @@
-﻿using DataStructures;
+﻿using DataStructures.LinkedList;
 
 namespace DataStructures.Queues
 {
     public class LinkedQueue<T>
     {
-        private LinkedList<T> queue;
+        private DataStructures.LinkedList.LinkedList<T> queue;
 
         public bool IsEmpty => queue.IsEmpty;
 
@@ -20,7 +20,7 @@ namespace DataStructures.Queues
 
         public LinkedQueue()
         {
-            queue = new LinkedList<T>();
+            queue = new DataStructures.LinkedList.LinkedList<T>();
         }
 
         public void Enqueue(T Value)

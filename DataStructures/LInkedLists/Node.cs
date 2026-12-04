@@ -1,4 +1,4 @@
-﻿namespace DataStructures
+﻿namespace DataStructures.LinkedList
 {
     public class Node<T>
     {

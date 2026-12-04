@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
-
+﻿using DataStructures.LinkedList;
 namespace DataStructures.Binary_Search_Tree
 {
     public class BinarySearchTree<T, Tkey>
@@ -13,6 +9,8 @@ namespace DataStructures.Binary_Search_Tree
         private Comparison<T> _comparison;
         private Func<T, Tkey, int> _KeyCompareFunc;
 
+
+
         #endregion
 
         #region Properties
@@ -20,6 +18,12 @@ namespace DataStructures.Binary_Search_Tree
         public int Count
         {
             get { return CountRecursive(_root); }
+
+        }
+
+        public int Height
+        {
+            get { return GetHeight(_root); }
         }
 
         #endregion
@@ -39,6 +43,7 @@ namespace DataStructures.Binary_Search_Tree
         public void Insert(T value)
         {
             _root = InsertRecursive(_root, value);
+
         }
 
         public Node<T>? SearchForValue(Tkey value)
@@ -53,7 +58,8 @@ namespace DataStructures.Binary_Search_Tree
 
         public bool Delete(Tkey value)
         {
-            return DeleteRec(ref _root, value);
+            bool isDeleted = DeleteRec(ref _root, value);
+            return isDeleted;
         }
 
         public void Print(Node<T>? root)
@@ -97,10 +103,12 @@ namespace DataStructures.Binary_Search_Tree
             if (comparison < 0) //smaller than the current node, go left
                 node.Left = InsertRecursive(node.Left, value);
 
+
             else if (comparison > 0) //greater than the current node, go right
                 node.Right = InsertRecursive(node.Right, value);
 
-            return node;
+
+            return Balance(node);
         }
 
         private int CountRecursive(Node<T> node)
@@ -136,55 +144,125 @@ namespace DataStructures.Binary_Search_Tree
             return FindMin(root.Left);
         }
 
-        private bool DeleteMin(ref Node<T> node)
+        private void DeleteMin(ref Node<T> node)
         {
             if (node.Left == null)
             {
                 node = node.Right;
-                return true;
+                return;
             }
-            return DeleteMin(ref node.Left);
+
+            DeleteMin(ref node.Left);
+            node = Balance(node);
         }
 
-        private bool DeleteRec(ref Node<T> root, Tkey Value)
+        private bool DeleteRec(ref Node<T> root, Tkey value)
         {
             if (root == null)
                 return false;
 
-            int keyComparison = _KeyCompareFunc(root.Value, Value);
+            bool isDeleted;
+            int keyComparison = _KeyCompareFunc(root.Value, value);
 
             if (keyComparison > 0)
-                return DeleteRec(ref root.Left, Value);
-
+            {
+                isDeleted = DeleteRec(ref root.Left, value);
+            }
             else if (keyComparison < 0)
-                return DeleteRec(ref root.Right, Value);
-
+            {
+                isDeleted = DeleteRec(ref root.Right, value);
+            }
             else
             {
-                if (root.Left == null && root.Right == null)
+                if (root.Left == null)
                 {
-                    root = null;
-                    return true;
-                }
-                else if (root.Left == null)
-                {
-                    root = root.Right;
-                    return true;
+                    root = root.Right; // Handles both 0-child (null) and right-only child
+                    return true;       // Already balanced (or null)
                 }
                 else if (root.Right == null)
                 {
-                    root = root.Left;
-                    return true;
+                    root = root.Left;  // Left-only child
+                    return true;       // Already balanced
                 }
                 else
                 {
                     Node<T> successor = FindMin(root.Right);
                     root.Value = successor.Value;
-                    return DeleteMin(ref root.Right);
+                    DeleteMin(ref root.Right);
+                    isDeleted = true; // The node was found and deleted, but we need to balance the tree
                 }
             }
+
+            if (isDeleted)
+                root = Balance(root); // Runs for the 2-child case AND every ancestor on the way up
+
+            return isDeleted;
         }
 
+
+
+
+        private void RotateRight(ref Node<T> root)
+        {
+            if (root == null || root.Left == null)
+                return;
+
+            Node<T> newRoot = root.Left;
+            root.Left = newRoot.Right;
+            newRoot.Right = root;
+            root = newRoot;
+        }
+
+        private void RotateLeft(ref Node<T> root)
+        {
+            if (root == null || root.Right == null)
+                return;
+
+            Node<T> newRoot = root.Right;
+            root.Right = newRoot.Left;
+            newRoot.Left = root;
+            root = newRoot;
+        }
+
+
+        private int GetHeight(Node<T>? root)
+        {
+            if (root is null)
+            {
+                return 0;
+            }
+
+            return 1 + Math.Max(GetHeight(root.Left), GetHeight(root.Right));
+        }
+
+        private Node<T> Balance(Node<T> root)
+        {
+            if (root == null)
+                return null;
+            int balanceFactor = GetBalanceFactor(root);
+            if (balanceFactor > 1) // left heavy
+            {
+                if (GetBalanceFactor(root.Left) < 0) // left-right case
+                    RotateLeft(ref root.Left);
+                RotateRight(ref root);
+            }
+            else if (balanceFactor < -1) // right heavy
+            {
+                if (GetBalanceFactor(root.Right) > 0) // right-left case
+                    RotateRight(ref root.Right);
+                RotateLeft(ref root);
+            }
+            return root;
+        }
+
+        private int GetBalanceFactor(Node<T>? node)
+        {
+            if (node is null)
+                return 0;
+
+            return GetHeight(node.Left) - GetHeight(node.Right);
+
+        }
         #endregion
     }
 }

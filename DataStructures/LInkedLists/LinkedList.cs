@@ -1,5 +1,5 @@
 ﻿
-namespace DataStructures
+namespace DataStructures.LinkedList
 {
     public class LinkedList<T>
     {
@@ -211,7 +211,7 @@ namespace DataStructures
                     nameof(index), "Index is out of range.");
             }
 
- 
+
             var nodeToInsertAt = FindByIndex(index);
 
             newNode.next = nodeToInsertAt.next;
@@ -231,7 +231,7 @@ namespace DataStructures
             {
                 tail = newNode;
             }
-         
+
             else if (index == 0)
             {
                 head = newNode;

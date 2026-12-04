@@ -50,7 +50,7 @@
             if (!hasSpace)
             {
                 throw new InvalidOperationException("Queue is full.");
-      
+
             }
 
             if (firstTime)
@@ -86,7 +86,7 @@
 
         public void Display()
         {
-            
+
 
 
             Console.Write("Queue elements: ");

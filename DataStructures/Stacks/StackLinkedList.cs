@@ -1,5 +1,5 @@
-﻿
-namespace DataStructures
+﻿using DataStructures.LinkedList;
+namespace DataStructures.Stacks
 {
     public class StackLinkedList<T>
     {
@@ -7,7 +7,7 @@ namespace DataStructures
 
         private bool hasSize;
 
-        private LinkedList<T> Stack;
+        private DataStructures.LinkedList.LinkedList<T> Stack;
 
         public StackLinkedList(int Capacity = -1)
         {
@@ -23,7 +23,7 @@ namespace DataStructures
             this.Capacity = Capacity;
             hasSize = Capacity != -1;
 
-            Stack = new LinkedList<T>();
+            Stack = new DataStructures.LinkedList.LinkedList<T>();
         }
 
         public T Peek()

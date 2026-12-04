@@ -1,6 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 
-namespace DataStructures
+namespace DataStructures.Stacks
 {
     public class StackArray<T>
     {
